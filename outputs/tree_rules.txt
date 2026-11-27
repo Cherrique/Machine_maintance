@@ -1,0 +1,46 @@
+|--- Rotational speed [rpm] <= 1386.5000
+|   |--- Air temperature [K] <= 301.5500
+|   |   |--- Torque [Nm] <= 60.0500
+|   |   |   |--- Tool wear [min] <= 188.5000
+|   |   |   |   |--- class: 0
+|   |   |   |--- Tool wear [min] >  188.5000
+|   |   |   |   |--- class: 1
+|   |   |--- Torque [Nm] >  60.0500
+|   |   |   |--- Torque [Nm] <= 65.0000
+|   |   |   |   |--- class: 1
+|   |   |   |--- Torque [Nm] >  65.0000
+|   |   |   |   |--- class: 1
+|   |--- Air temperature [K] >  301.5500
+|   |   |--- Process temperature [K] <= 312.2500
+|   |   |   |--- Rotational speed [rpm] <= 1380.5000
+|   |   |   |   |--- class: 1
+|   |   |   |--- Rotational speed [rpm] >  1380.5000
+|   |   |   |   |--- class: 1
+|   |   |--- Process temperature [K] >  312.2500
+|   |   |   |--- Torque [Nm] <= 56.7000
+|   |   |   |   |--- class: 0
+|   |   |   |--- Torque [Nm] >  56.7000
+|   |   |   |   |--- class: 1
+|--- Rotational speed [rpm] >  1386.5000
+|   |--- Tool wear [min] <= 204.5000
+|   |   |--- Torque [Nm] <= 15.4000
+|   |   |   |--- Torque [Nm] <= 13.4500
+|   |   |   |   |--- class: 1
+|   |   |   |--- Torque [Nm] >  13.4500
+|   |   |   |   |--- class: 1
+|   |   |--- Torque [Nm] >  15.4000
+|   |   |   |--- Torque [Nm] <= 57.0500
+|   |   |   |   |--- class: 0
+|   |   |   |--- Torque [Nm] >  57.0500
+|   |   |   |   |--- class: 1
+|   |--- Tool wear [min] >  204.5000
+|   |   |--- Torque [Nm] <= 45.2500
+|   |   |   |--- Torque [Nm] <= 41.3500
+|   |   |   |   |--- class: 1
+|   |   |   |--- Torque [Nm] >  41.3500
+|   |   |   |   |--- class: 0
+|   |   |--- Torque [Nm] >  45.2500
+|   |   |   |--- Tool wear [min] <= 216.5000
+|   |   |   |   |--- class: 1
+|   |   |   |--- Tool wear [min] >  216.5000
+|   |   |   |   |--- class: 1

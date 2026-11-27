@@ -1,0 +1,17 @@
+leaf,rule,train_n,train_failures,train_failure_rate,train_lift,test_n,test_failures,test_failure_rate,test_coverage
+19,Rotational speed [rpm] > 1386.5 AND Tool wear [min] <= 204.5 AND Torque [Nm] <= 15.4 AND Torque [Nm] <= 13.45,26,22,0.8461538461538461,24.978711325574793,4,4,1.0,0.002
+8,Rotational speed [rpm] <= 1386.5 AND Air temperature [K] <= 301.55 AND Torque [Nm] > 60.05 AND Torque [Nm] > 65,35,29,0.8285714285714286,24.459673168160254,5,4,0.8,0.0025
+11,Rotational speed [rpm] <= 1386.5 AND Air temperature [K] > 301.55 AND Process temperature [K] <= 312.25 AND Rotational speed [rpm] <= 1380.5,200,100,0.5,14.760147601476014,59,30,0.5084745762711864,0.0295
+30,Rotational speed [rpm] > 1386.5 AND Tool wear [min] > 204.5 AND Torque [Nm] > 45.25 AND Tool wear [min] > 216.5,22,11,0.5,14.760147601476014,5,2,0.4,0.0025
+15,Rotational speed [rpm] <= 1386.5 AND Air temperature [K] > 301.55 AND Process temperature [K] > 312.25 AND Torque [Nm] > 56.7,21,7,0.3333333333333333,9.840098400984008,2,0,0.0,0.001
+23,Rotational speed [rpm] > 1386.5 AND Tool wear [min] <= 204.5 AND Torque [Nm] > 15.4 AND Torque [Nm] > 57.05,49,15,0.30612244897959184,9.036825062128171,4,2,0.5,0.002
+5,Rotational speed [rpm] <= 1386.5 AND Air temperature [K] <= 301.55 AND Torque [Nm] <= 60.05 AND Tool wear [min] > 188.5,94,22,0.23404255319148937,6.909005260265368,30,11,0.36666666666666664,0.015
+29,Rotational speed [rpm] > 1386.5 AND Tool wear [min] > 204.5 AND Torque [Nm] > 45.25 AND Tool wear [min] <= 216.5,47,9,0.19148936170212766,5.652822485671665,14,2,0.14285714285714285,0.007
+7,Rotational speed [rpm] <= 1386.5 AND Air temperature [K] <= 301.55 AND Torque [Nm] > 60.05 AND Torque [Nm] <= 65,99,18,0.18181818181818182,5.367326400536732,23,4,0.17391304347826086,0.0115
+26,Rotational speed [rpm] > 1386.5 AND Tool wear [min] > 204.5 AND Torque [Nm] <= 45.25 AND Torque [Nm] <= 41.35,257,26,0.10116731517509728,2.98648900885896,56,4,0.07142857142857142,0.028
+12,Rotational speed [rpm] <= 1386.5 AND Air temperature [K] > 301.55 AND Process temperature [K] <= 312.25 AND Rotational speed [rpm] > 1380.5,26,2,0.07692307692307693,2.2707919386886175,4,0,0.0,0.002
+20,Rotational speed [rpm] > 1386.5 AND Tool wear [min] <= 204.5 AND Torque [Nm] <= 15.4 AND Torque [Nm] > 13.45,27,2,0.07407407407407407,2.186688533552002,4,0,0.0,0.002
+27,Rotational speed [rpm] > 1386.5 AND Tool wear [min] > 204.5 AND Torque [Nm] <= 45.25 AND Torque [Nm] > 41.35,59,1,0.01694915254237288,0.5003439864907123,31,1,0.03225806451612903,0.0155
+22,Rotational speed [rpm] > 1386.5 AND Tool wear [min] <= 204.5 AND Torque [Nm] > 15.4 AND Torque [Nm] <= 57.05,6293,7,0.0011123470522803114,0.03283681335144831,1588,4,0.0025188916876574307,0.794
+4,Rotational speed [rpm] <= 1386.5 AND Air temperature [K] <= 301.55 AND Torque [Nm] <= 60.05 AND Tool wear [min] <= 188.5,695,0,0.0,0.0,159,0,0.0,0.0795
+14,Rotational speed [rpm] <= 1386.5 AND Air temperature [K] > 301.55 AND Process temperature [K] > 312.25 AND Torque [Nm] <= 56.7,50,0,0.0,0.0,12,0,0.0,0.006

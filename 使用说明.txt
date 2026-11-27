@@ -1,0 +1,64 @@
+Topic 2 可解释的设备故障分类
+
+推荐打开 Topic2_Interpretable_Maintenance.ipynb，从第一格开始顺序运行。
+也提供相同内容的 topic2_analysis.py，可在支持 Python 的环境运行。
+
+本地运行
+1. 安装 requirements.txt 中的依赖。
+2. 在本文件所在文件夹启动 notebook；第一格将 DATA_PATH 设为
+   'data/predictive_maintenance.csv'，或将 CSV 放到 notebook 同一目录。
+3. 顺序运行全部单元格。默认结果写入当前目录的 topic2_outputs。
+命令行示例（在本文件夹内）：
+   TOPIC2_DATA=data/predictive_maintenance.csv python topic2_analysis.py
+
+Kaggle 运行
+1. 创建 Notebook，上传本项目 ipynb。
+2. Add Input 添加 shivamb/machine-predictive-maintenance-classification。
+3. 代码会自动查找 predictive_maintenance.csv，不需要 GPU。
+
+研究设计
+- 白名单输入：五个数值工况 + Type；排除标识符和所有故障标签。
+- 80/20 分层划分；训练集五折交叉验证，测试集不用来调参。
+- 比较最大深度 2、3、4、5、6、8、不限制的 CART。
+- 主解释模型仅从深度 2–4 中按交叉验证 F1 选取；完全相同时优先浅树。
+- 所有 CART 均使用 balanced 类别权重、min_samples_leaf=20。
+- Random Forest 为预先指定的参照，不声称是穷尽调参的最优模型。
+- AP 表示 average precision，不是梯形积分 PR-AUC。
+- 类别权重会改变模型分数含义，输出不作为校准故障概率。
+
+主要输出（outputs 中包含本次实际运行结果）
+cv_results.csv：交叉验证指标，选树的依据。
+test_results.csv：最终独立测试集指标和误报、漏报数。
+depth_vs_performance.png：树深度与训练/验证表现。
+interpretable_tree.png：完整浅层树，不是深树的截断图。
+tree_rules.txt：树的完整文字规则。
+leaf_rules.csv：规则的训练/测试样本数、原始故障率和覆盖率。
+case_explanations.json：TP、FN、FP、TN 各首条记录的实际树路径。
+rf_permutation_importance.csv/png 对应的 rf_importance.png：随机森林的置换重要性。
+confusion_matrices.png、precision_recall.png：评价图。
+split_membership.csv：可复核的数据划分。
+
+解释结果时请注意
+- 图中的类别权重计数不是原始故障比例；以 leaf_rules.csv 为准。
+- 重要性表示模型依赖，不证明因果；相关温度变量可能互相替代。
+- 小样本规则可能不稳定；测试集解释仅描述结果，不能据此反复调参。
+- 合成记录的同分布分类不等于新设备/未来时段的泛化，不支持提前多久预警。
+- 数据与代码不能单独支持真实设备维修操作或停机决策。
+
+浏览过的 Kaggle 示例（2026-11-26）
+https://www.kaggle.com/code/b0o0da/decisiontree-vs-randomforest
+已读到的版本比较 CART/RF，但将 Failure Type 独热编码后输入 Target 模型，存在标签泄漏。
+不宜采用其分数作为项目的参考基准，也缺少本主题的深度分析和规则验证。
+
+https://www.kaggle.com/code/mehmetdorukhaner/machine-failure-prediction-with-smote-decision
+已读到的版本比较 LR/CART/RF，排除了两种故障标签；主要是 SMOTE 和模型分数对比。
+维修建议函数采用手写阈值，不是从训练模型中提取的解释；没有完整的树深度实验。
+
+本项目是新写的代码，没有复制上述 notebook 的实现。
+以上仅检查了相关示例，不能证明全部 149 个关联 notebooks 中没有完整实现。
+
+来源与方法参考
+数据：https://www.kaggle.com/datasets/shivamb/machine-predictive-maintenance-classification
+原始说明：https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset
+决策树：https://scikit-learn.org/stable/modules/tree.html
+置换重要性：https://scikit-learn.org/stable/modules/permutation_importance.html

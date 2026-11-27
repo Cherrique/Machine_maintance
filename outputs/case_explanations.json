@@ -1,0 +1,66 @@
+[
+  {
+    "case": "TP",
+    "row_index": 4851,
+    "actual": 1,
+    "predicted": 1,
+    "weighted_model_score": 0.9661250000000003,
+    "decision_path": "Rotational speed [rpm] <= 1386.5 AND Air temperature [K] > 301.55 AND Process temperature [K] <= 312.25 AND Rotational speed [rpm] <= 1380.5",
+    "inputs": {
+      "Air temperature [K]": 303.7,
+      "Process temperature [K]": 312.1,
+      "Rotational speed [rpm]": 1363,
+      "Torque [Nm]": 51.8,
+      "Tool wear [min]": 90,
+      "Type": "L"
+    }
+  },
+  {
+    "case": "FN",
+    "row_index": 9174,
+    "actual": 1,
+    "predicted": 0,
+    "weighted_model_score": 0.030782159171917983,
+    "decision_path": "Rotational speed [rpm] > 1386.5 AND Tool wear [min] <= 204.5 AND Torque [Nm] > 15.4 AND Torque [Nm] <= 57.05",
+    "inputs": {
+      "Air temperature [K]": 297.8,
+      "Process temperature [K]": 308.9,
+      "Rotational speed [rpm]": 1871,
+      "Torque [Nm]": 25.6,
+      "Tool wear [min]": 200,
+      "Type": "L"
+    }
+  },
+  {
+    "case": "FP",
+    "row_index": 2997,
+    "actual": 0,
+    "predicted": 1,
+    "weighted_model_score": 0.8637201765659039,
+    "decision_path": "Rotational speed [rpm] <= 1386.5 AND Air temperature [K] <= 301.55 AND Torque [Nm] > 60.05 AND Torque [Nm] <= 65",
+    "inputs": {
+      "Air temperature [K]": 300.5,
+      "Process temperature [K]": 309.8,
+      "Rotational speed [rpm]": 1345,
+      "Torque [Nm]": 62.7,
+      "Tool wear [min]": 153,
+      "Type": "L"
+    }
+  },
+  {
+    "case": "TN",
+    "row_index": 4871,
+    "actual": 0,
+    "predicted": 0,
+    "weighted_model_score": 0.030782159171917983,
+    "decision_path": "Rotational speed [rpm] > 1386.5 AND Tool wear [min] <= 204.5 AND Torque [Nm] > 15.4 AND Torque [Nm] <= 57.05",
+    "inputs": {
+      "Air temperature [K]": 303.7,
+      "Process temperature [K]": 312.4,
+      "Rotational speed [rpm]": 1513,
+      "Torque [Nm]": 40.1,
+      "Tool wear [min]": 135,
+      "Type": "L"
+    }
+  }
+]
