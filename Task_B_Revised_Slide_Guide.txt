@@ -1,0 +1,64 @@
+TASK B — MODEL COMPLEXITY AND PERFORMANCE EVALUATION
+Four slides, four minutes total. All displayed results are from the existing fixed split.
+
+SLIDE 1 — METHODS AND EXPERIMENTAL DESIGN (55 seconds)
+Keep the existing methods introduction, controlled settings and model list.
+Necessary correction to the flowchart: replace “Select a Shallow Tree Within Depths 2–4” with “Identify Candidates from the Performance–Complexity Trade-off”.
+Flow: Training data → Five-fold CV across CART depths → Compare candidate complexity → Held-out test evaluation → Random Forest reference.
+Do not place test results on this methods slide.
+
+SLIDE 2 — WHY COMPARE DEPTH 4 AND DEPTH 6? (65 seconds)
+Image: outputs/depth4_depth6_cv_selection.png
+Layout: chart occupies left 70%; two candidate cards occupy right 30%.
+On-slide text:
+Depth 4 — Simpler candidate
+• Mean CV F1: 0.422
+• Higher CV F1 than depths 2 and 3
+• Fewer decision levels than depth 6
+Depth 6 — Performance candidate
+• Highest mean CV F1 among tested depths: 0.458
+• Additional complexity may improve classification
+Takeaway: Compare the gain in performance with the increase in complexity.
+Footer: Error bars show standard deviation across five folds.
+Speaker notes:
+“We first compare all candidate depths using training-set cross-validation. Depth four improves substantially over depths two and three while remaining shallower than depth six. It is therefore a useful simpler candidate, not a proven optimal depth. Depth six achieves the highest mean validation F1, so it is our performance candidate. We compare these two trees to examine whether the additional complexity produces a useful improvement. Depth five is also competitive; this pair is an illustrative comparison rather than an exhaustive claim that only these two depths matter.”
+
+SLIDE 3 — DEPTH 4 VS. DEPTH 6: WHAT CHANGES? (80 seconds)
+Main image: outputs/depth4_depth6_metrics.png (left 52%).
+Supporting image: outputs/depth4_depth6_confusion_matrices.png (right 48%).
+If labels become small, use the metrics chart as the main image and replace the matrices with a four-row count table; retain the matrix image as a backup slide.
+Small complexity callout: Depth 4: 16 leaves | Depth 6: 32 leaves.
+Takeaway: Depth 6 has higher CV F1, but no F1 advantage on this held-out test split.
+Numbers:
+                          Depth 4     Depth 6
+CV F1                     0.422       0.458
+Test Precision            0.300       0.303
+Test Recall               0.926       0.882
+Test F1                   0.453       0.451
+False alarms              147         138
+Missed failures           5           8
+Leaves                    16          32
+Speaker notes:
+“The more complex tree doubles the number of leaves, from sixteen to thirty-two. On the test set, depth six has slightly higher precision and nine fewer false alarms, but it misses three additional failures. Its F1 is approximately 0.451, compared with 0.453 for depth four. These scores are very close, so we cannot claim a meaningful F1 superiority for either tree from this single split. Cross-validation favored depth six, but the test set does not reproduce that F1 improvement. We report this difference honestly and do not use the test result to retune or retrospectively select a model. Depth four remains a simpler explanatory comparison; depth six remains the highest-mean-CV-F1 candidate.”
+Optional backup image: outputs/depth4_depth6_precision_recall.png.
+Explanation: PR curves compare score rankings across thresholds. AP differs from F1 at the default decision threshold; higher AP does not guarantee higher default-threshold F1.
+
+SLIDE 4 — HOW DO THE TREES COMPARE WITH RANDOM FOREST? (40 seconds)
+Use a compact table rather than another large figure:
+Model          Precision   Recall   F1
+Depth-4 CART   0.300       0.926    0.453
+Depth-6 CART   0.303       0.882    0.451
+Random Forest  0.411       0.853    0.555
+Layout: table centered; one takeaway below.
+Takeaway: Random Forest achieves higher precision and F1; both trees achieve higher recall.
+Speaker notes:
+“Finally, Random Forest provides a more complex performance reference. It achieves higher precision and F1 than either tree, while both trees identify a higher proportion of failures. We therefore observe a trade-off rather than a universal winner. Our next section examines how the tree rules explain individual predictions.”
+
+REPORTING RULES
+1. Do not say depth 4 is the highest-scoring depth overall.
+2. Do not say depth 6 is uninterpretable merely because it is deeper.
+3. No evidence establishes a depth-four usability limit.
+4. Candidate-pair choice is exploratory after inspecting CV; do not call it preregistered.
+5. Do not claim statistical significance for the 0.002 test-F1 difference.
+6. Existing confusion_matrices.png compares depth 4 with Random Forest, NOT depth 4 with depth 6.
+7. Existing topic2_analysis.py retains the original shallow-tree selection. For this revised comparison, run compare_depth4_depth6.py; use its explicitly named outputs.
